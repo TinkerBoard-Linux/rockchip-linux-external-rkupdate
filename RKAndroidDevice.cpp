@@ -1402,8 +1402,8 @@ int CRKAndroidDevice::DownloadImage()
                 }
 
                 // if fw is in userdata and fw have userdata partiton, we ignore update userdata partition.
-                if (look_for_userdata(rkImageHead.item[i].name) == 0 && bFwFromUserdata)
-                    continue;
+                //if (look_for_userdata(rkImageHead.item[i].name) == 0 && bFwFromUserdata)
+                //    continue;
 
                 if (rkImageHead.item[i].file[55] == 'H')
                 {
@@ -1548,8 +1548,8 @@ int CRKAndroidDevice::DownloadImage()
             }
 
             // if fw is in userdata and fw have userdata partiton, we ignore check userdata partition.
-            if (look_for_userdata(rkImageHead.item[i].name) == 0 && bFwFromUserdata)
-                continue;
+            //if (look_for_userdata(rkImageHead.item[i].name) == 0 && bFwFromUserdata)
+            //    continue;
 
             #ifdef USE_SIGNATURE_FW
             if (isInOrderList(rkImageHead.item[i].name))

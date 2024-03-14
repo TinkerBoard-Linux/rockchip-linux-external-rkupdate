@@ -16,6 +16,29 @@ CRKComm::~CRKComm()
 {
 }
 
+int CRKUsbComm::is_boot_from_sd(){
+    char param[1024];
+    int fd, ret;
+    char *s=NULL;
+    int is_sd_boot = 0;
+
+    memset(param,0,1024);
+    fd= open("/proc/cmdline", O_RDONLY);
+    ret = read(fd, (char*)param, 1024);
+
+    s = strstr(param,"storagemedia=sd");
+    if(s != NULL){
+        is_sd_boot = 1;
+    } else {
+        is_sd_boot = 0;
+    }
+
+    close(fd);
+
+    m_log->Record(_T("INFO: is_boot_from_sd is_sd_boot=%d"), is_sd_boot);
+    return is_sd_boot;
+}
+
 CRKUsbComm::CRKUsbComm(CRKLog *pLog): CRKComm(pLog)
 {
     //char bootmode[100];
@@ -25,6 +48,11 @@ CRKUsbComm::CRKUsbComm(CRKLog *pLog): CRKComm(pLog)
     //else
     //  m_bEmmc = false;
     char *emmc_point = getenv(EMMC_POINT_NAME);
+    if (is_boot_from_sd())
+    {
+        emmc_point = getenv(SD_POINT_NAME_2);
+    }
+    pLog->Record(_T("INFO: emmc_point=%s"), emmc_point);
     m_hLbaDev = open(emmc_point, O_RDWR | O_SYNC, 0);
     if (m_hLbaDev < 0)
     {
