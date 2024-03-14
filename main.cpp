@@ -49,7 +49,7 @@ int main(int argc, char *argv[])
     setlinebuf(cmd_pipe);
 
     char *filepath = argv[3];
-    sdBootUpdate = atoi(argv[4]);
+    sdBootUpdate = 1;
 
     //call update
     bool bRet = do_rk_firmware_upgrade(filepath, (void *)handle_upgrade_callback,
